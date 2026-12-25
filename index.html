@@ -3,33 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sicherheitshinweise und Anleitung zur Installation von FireChat auf Android 11 und Android 17.">
-  <title>FireChat für Android – Download & Installationshilfe</title>
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="FireChat-Funktionen und Installationsanleitung für Android 11 und 17.">
+  <title>FireChat – Dein Chat. Dein Flow.</title>
   <style>
     :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: #172033;
-      background: #f3f6fb;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #f4f6ff;
+      background: #080b14;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #9da8c3;
+      --line: rgba(161, 177, 220, .14);
+      --cyan: #45f3e0;
+      --violet: #9b70ff;
+      --pink: #ff65bd;
     }
-    body { margin: 0; line-height: 1.6; }
-    main { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-    h1, h2 { line-height: 1.2; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); }
-    .card { margin: 1rem 0; padding: 1.25rem; border: 1px solid #dbe3ef; border-radius: 12px; background: white; }
-    .notice { border-left: 5px solid #b45309; }
-    .button { display: inline-block; padding: .7rem 1rem; border: 0; border-radius: 8px; background: #174ea6; color: white; font-family: inherit; font-size: 1rem; font-weight: 650; text-decoration: none; cursor: pointer; }
-    a { color: #174ea6; }
-    li { margin: .45rem 0; }
-    footer { color: #48566c; font-size: .9rem; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      line-height: 1.7;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(80, 68, 183, .28), transparent 48rem),
+        radial-gradient(ellipse at 100% 55%, rgba(29, 152, 166, .08), transparent 34rem),
+        #080b14;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      content: "";
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+      pointer-events: none;
+    }
+    main { width: min(100% - 2rem, 850px); margin: 0 auto; padding: 3.5rem 0 4rem; }
+    h1, h2, h3 { line-height: 1.18; letter-spacing: -.035em; }
+    h1 { max-width: 760px; margin: .7rem 0 1rem; font-size: clamp(3rem, 10vw, 6.4rem); font-weight: 820; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 4vw, 2rem); }
+    h3 { margin-top: 2rem; font-size: 1.3rem; }
+    p { color: var(--muted); }
+    header { position: relative; padding: clamp(2rem, 8vw, 5rem) 0 3rem; animation: rise-in .8s both; }
+    header::after {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: -5rem;
+      width: min(52vw, 370px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(69,243,224,.13);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,112,255,.12), rgba(69,243,224,.04) 48%, transparent 70%);
+      box-shadow: 0 0 90px rgba(106,83,255,.14), inset 0 0 55px rgba(69,243,224,.08);
+      content: "";
+      animation: orbit-glow 8s ease-in-out infinite alternate;
+    }
+    .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    .headline { color: transparent; background: linear-gradient(100deg, #fff 12%, #b8a7ff 55%, #56f2de 100%); background-clip: text; -webkit-background-clip: text; }
+    .lede { max-width: 610px; margin: 0; font-size: clamp(1.05rem, 2.8vw, 1.3rem); }
+    .chips { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
+    .chip { padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(20,25,42,.72); color: #d6ddf2; font-size: .86rem; }
+    .card {
+      margin: 1.2rem 0;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(20,25,43,.94), rgba(13,17,30,.94));
+      box-shadow: 0 18px 55px rgba(0,0,0,.2);
+      animation: rise-in .65s both;
+    }
+    .card:nth-of-type(2) { animation-delay: .08s; }
+    .card:nth-of-type(3) { animation-delay: .15s; }
+    .card:nth-of-type(4) { animation-delay: .22s; }
+    .card:nth-of-type(5) { animation-delay: .29s; }
+    .card h2 { color: #fff; }
+    .card h3 { color: #d9d2ff; }
+    .card p:first-of-type { margin-top: .2rem; }
+    ul, ol { padding-left: 1.35rem; color: #c4cce0; }
+    li { margin: .68rem 0; padding-left: .25rem; }
+    li::marker { color: var(--cyan); font-weight: 750; }
+    strong { color: #f4f6ff; }
+    .install-card { border-left: 2px solid rgba(69,243,224,.65); }
+    .download-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 2rem;
+      padding: clamp(1.7rem, 5vw, 2.8rem);
+      border: 1px solid rgba(69,243,224,.35);
+      background: radial-gradient(ellipse at 100% 0, rgba(155,112,255,.2), transparent 55%), linear-gradient(135deg, #101a28, #101225 72%);
+      text-align: center;
+      box-shadow: 0 0 35px rgba(69,243,224,.08), 0 22px 65px rgba(0,0,0,.35);
+    }
+    .download-card h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    .download-card p { margin: .2rem 0 1.4rem; }
+    .button {
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      padding: .9rem 1.5rem;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 14px;
+      background: linear-gradient(100deg, #34dfd5, #9b70ff 55%, #ff65bd);
+      color: #080b14;
+      font-size: 1rem;
+      font-weight: 850;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(69,243,224,.32), 0 0 55px rgba(155,112,255,.18);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      animation: button-pulse 3s ease-in-out infinite;
+    }
+    .button:hover { transform: translateY(-3px) scale(1.02); filter: saturate(1.18); box-shadow: 0 0 34px rgba(69,243,224,.5), 0 0 70px rgba(155,112,255,.25); }
+    .button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .button::after { content: "↗"; font-size: 1.25rem; }
+    footer { padding: 1.5rem 0; color: #828da8; font-size: .88rem; text-align: center; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes orbit-glow { from { transform: translateY(-5px) rotate(-8deg); opacity: .7; } to { transform: translateY(18px) rotate(8deg); opacity: 1; } }
+    @keyframes button-pulse { 0%, 100% { box-shadow: 0 0 22px rgba(69,243,224,.28), 0 0 48px rgba(155,112,255,.15); } 50% { box-shadow: 0 0 32px rgba(69,243,224,.45), 0 0 60px rgba(155,112,255,.24); } }
+    @media (max-width: 560px) {
+      main { width: min(100% - 1.25rem, 850px); padding-top: 1rem; }
+      header { padding: 3rem 0 2rem; }
+      header::after { top: 2rem; right: -2rem; width: 58vw; opacity: .65; }
+      .card { border-radius: 18px; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <p>Android Installationshilfe</p>
-      <h1>FireChat für Android</h1>
-      <p>Funktionen, Installation und Download für Android 11 und Android 17.</p>
+      <p class="eyebrow">Android · Chat · Verbindung</p>
+      <h1 class="headline">Dein Chat.<br>Dein Flow.</h1>
+      <p class="lede">Entdecke FireChat und starte in wenigen Schritten auf Android. Alles Wichtige zur App und Installation – hier an einem Ort.</p>
+      <div class="chips" aria-label="FireChat-Funktionen">
+        <span class="chip">Live-Chats</span><span class="chip">Sprachnachrichten</span><span class="chip">Gruppen</span><span class="chip">Dark &amp; Light</span>
+      </div>
     </header>
 
     <section class="card" aria-labelledby="funktionen">
@@ -55,7 +171,7 @@
       </ul>
     </section>
 
-    <section class="card" aria-labelledby="android11">
+    <section class="card install-card" aria-labelledby="android11">
       <h2 id="android11">Installation unter Android 11</h2>
       <ol>
         <li>Lade die APK mit dem Browser herunter und öffne sie über die Benachrichtigung oder die Dateien-App.</li>
@@ -65,7 +181,7 @@
       </ol>
     </section>
 
-    <section class="card" aria-labelledby="android17">
+    <section class="card install-card" aria-labelledby="android17">
       <h2 id="android17">Installation unter Android 17</h2>
       <ol>
         <li>Lade die APK herunter und öffne sie in der Dateien-App.</li>
@@ -85,21 +201,16 @@
       </ul>
     </section>
 
-    <section class="card" aria-labelledby="download">
-      <h2 id="download">FireChat APK</h2>
-      <p><button class="button" id="download-firechat" type="button">APK herunterladen</button></p>
-      <iframe id="firechat-download-frame" title="FireChat Download" hidden></iframe>
+    <section class="card download-card" aria-labelledby="download-title">
+      <p class="eyebrow">Bereit loszulegen?</p>
+      <h2 id="download-title">FireChat herunterladen</h2>
+      <p>Tippe auf den Button und gehe direkt zur Download-Seite.</p>
+      <a class="button" href="https://www.mediafire.com/file/vb2fx4sz2ed6wfs/Firechat.apk/file?dkey=yydf5ymx7nl&amp;r=1429">Zur APK bei MediaFire</a>
     </section>
 
     <footer>
       <p>Diese Anleitung empfiehlt keine dauerhafte Änderung von Sicherheitseinstellungen. Menüpfade können je nach Android-Hersteller abweichen.</p>
     </footer>
   </main>
-  <script>
-    document.getElementById("download-firechat").addEventListener("click", function () {
-      var frame = document.getElementById("firechat-download-frame");
-      frame.src = "https://www.mediafire.com/file/vb2fx4sz2ed6wfs/Firechat.apk/file?dkey=yydf5ymx7nl&r=1429";
-    });
-  </script>
 </body>
 </html>
