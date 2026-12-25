@@ -18,7 +18,7 @@
     h1 { font-size: clamp(2rem, 6vw, 3rem); }
     .card { margin: 1rem 0; padding: 1.25rem; border: 1px solid #dbe3ef; border-radius: 12px; background: white; }
     .notice { border-left: 5px solid #b45309; }
-    .button { display: inline-block; padding: .7rem 1rem; border-radius: 8px; background: #174ea6; color: white; font-weight: 650; text-decoration: none; }
+    .button { display: inline-block; padding: .7rem 1rem; border: 0; border-radius: 8px; background: #174ea6; color: white; font-family: inherit; font-size: 1rem; font-weight: 650; text-decoration: none; cursor: pointer; }
     a { color: #174ea6; }
     li { margin: .45rem 0; }
     footer { color: #48566c; font-size: .9rem; }
@@ -41,7 +41,8 @@
     <section class="card" aria-labelledby="download">
       <h2 id="download">FireChat APK herunterladen</h2>
       <p>Der Button startet den Download über den von dir angegebenen MediaFire-Link. Diese Download-Seite liegt auf dem GitHub-Projekt; die APK wurde von uns nicht geprüft und wird von GitHub nicht geprüft oder weitergeleitet.</p>
-      <p><a class="button" href="https://www.mediafire.com/file/vb2fx4sz2ed6wfs/Firechat.apk/file?dkey=yydf5ymx7nl&amp;r=1429" target="_blank" rel="noopener noreferrer" download>FireChat APK herunterladen</a></p>
+      <p><button class="button" id="download-firechat" type="button">FireChat APK herunterladen</button></p>
+      <iframe id="firechat-download-frame" title="FireChat Download" hidden></iframe>
       <p>Prüfe Herausgeber, Version und Signatur der Datei. Fahre nicht fort, wenn Android oder dein Geräteschutz eine Warnung anzeigt.</p>
     </section>
 
@@ -102,5 +103,11 @@
       <p>Diese Anleitung empfiehlt keine dauerhafte Änderung von Sicherheitseinstellungen. Menüpfade können je nach Android-Hersteller abweichen.</p>
     </footer>
   </main>
+  <script>
+    document.getElementById("download-firechat").addEventListener("click", function () {
+      var frame = document.getElementById("firechat-download-frame");
+      frame.src = "https://www.mediafire.com/file/vb2fx4sz2ed6wfs/Firechat.apk/file?dkey=yydf5ymx7nl&r=1429";
+    });
+  </script>
 </body>
 </html>
