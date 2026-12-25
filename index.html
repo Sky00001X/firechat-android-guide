@@ -41,7 +41,7 @@
       mask-image: linear-gradient(to bottom, black, transparent 82%);
       pointer-events: none;
     }
-    main { width: min(100% - 2rem, 850px); margin: 0 auto; padding: 3.5rem 0 4rem; }
+    main { width: min(100% - 2rem, 1120px); margin: 0 auto; padding: 3.5rem 0 4rem; }
     h1, h2, h3 { line-height: 1.18; letter-spacing: -.035em; }
     h1 { max-width: 760px; margin: .7rem 0 1rem; font-size: clamp(3rem, 10vw, 6.4rem); font-weight: 820; }
     h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 4vw, 2rem); animation: text-glow 3.8s ease-in-out infinite; }
@@ -76,6 +76,7 @@
       box-shadow: 0 18px 55px rgba(0,0,0,.2);
       animation: rise-in .65s both;
     }
+    .wide-card { grid-column: 1 / -1; }
     .card:nth-of-type(2) { animation-delay: .08s; }
     .card:nth-of-type(3) { animation-delay: .15s; }
     .card:nth-of-type(4) { animation-delay: .22s; }
@@ -129,12 +130,26 @@
     @keyframes text-glow { 0%, 100% { text-shadow: 0 0 5px rgba(69,243,224,.12); } 50% { text-shadow: 0 0 11px rgba(69,243,224,.36), 0 0 20px rgba(155,112,255,.18); } }
     @keyframes copy-glow { 0%, 100% { text-shadow: 0 0 5px rgba(69,243,224,.035); } 50% { text-shadow: 0 0 8px rgba(69,243,224,.13); } }
     @keyframes button-pulse { 0%, 100% { box-shadow: 0 0 22px rgba(69,243,224,.28), 0 0 48px rgba(155,112,255,.15); } 50% { box-shadow: 0 0 32px rgba(69,243,224,.45), 0 0 60px rgba(155,112,255,.24); } }
-    @media (max-width: 560px) {
-      main { width: min(100% - 1.25rem, 850px); padding-top: 1rem; }
+    @media (min-width: 820px) {
+      main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.25rem; }
+      main > header, main > footer { grid-column: 1 / -1; }
+      header { padding-bottom: 2rem; }
+      .card { height: 100%; margin: .6rem 0; }
+      .download-card { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 270px; }
+    }
+    @media (max-width: 819px) {
+      main { width: min(100% - 1.25rem, 680px); padding-top: 1rem; }
       header { padding: 3rem 0 2rem; }
       header::after { top: 2rem; right: -2rem; width: 58vw; opacity: .65; }
       .card { border-radius: 18px; }
       .button { width: 100%; }
+    }
+    @media (max-width: 380px) {
+      main { width: calc(100% - 1rem); }
+      .card { padding: 1rem; }
+      h1 { font-size: clamp(2.65rem, 15vw, 3.4rem); }
+      .eyebrow { font-size: .68rem; letter-spacing: .14em; }
+      .chip { font-size: .78rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -152,7 +167,7 @@
       </div>
     </header>
 
-    <section class="card" aria-labelledby="funktionen">
+    <section class="card wide-card" aria-labelledby="funktionen">
       <h2 id="funktionen">Funktionen laut App-Bildschirmen</h2>
       <p>Die folgenden Punkte sind in den bereitgestellten Screenshots sichtbar oder werden dort von der App beschrieben. Sie sind keine unabhängige Bestätigung der technischen Umsetzung oder der Sicherheitsversprechen.</p>
       <ul>
@@ -196,7 +211,7 @@
       </ol>
     </section>
 
-    <section class="card" aria-labelledby="problem">
+    <section class="card wide-card" aria-labelledby="problem">
       <h2 id="problem">Wenn die Installation nicht klappt</h2>
       <ul>
         <li>Eine Meldung wie „App nicht installiert“ kann auf eine inkompatible Android-Version, eine beschädigte Datei oder eine bereits installierte Version mit anderer Signatur hinweisen. Nicht mit zufälligen APKs weiterprobieren.</li>
@@ -205,7 +220,7 @@
       </ul>
     </section>
 
-    <section class="card download-card" aria-labelledby="download-title">
+    <section class="card wide-card download-card" aria-labelledby="download-title">
       <p class="eyebrow">Bereit loszulegen?</p>
       <h2 id="download-title">FireChat herunterladen</h2>
       <p>Tippe auf den Button und gehe direkt zur Download-Seite.</p>
